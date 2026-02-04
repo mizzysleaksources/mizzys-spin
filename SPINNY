@@ -1,0 +1,18 @@
+-- LocalScript
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+local spinActive = true -- set to false to stop spinning
+local spinSpeed = 30 -- higher = faster spin (degrees per frame)
+
+RunService.RenderStepped:Connect(function()
+    if spinActive then
+        -- Rotate the character around Y-axis
+        rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(spinSpeed), 0)
+    end
+end)
